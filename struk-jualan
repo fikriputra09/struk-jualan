@@ -1,0 +1,95 @@
+struk-jualan/
+│── index.html
+│── style.css
+└── script.js
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Struk Jualan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="kasir">
+    <h2>STRUK JUALAN</h2>
+
+    <input type="text" id="barang" placeholder="Nama Barang">
+    <input type="number" id="harga" placeholder="Harga">
+    <input type="number" id="jumlah" placeholder="Jumlah">
+
+    <button onclick="tambah()">Tambah</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Barang</th>
+                <th>Harga</th>
+                <th>Jumlah</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="list"></tbody>
+    </table>
+
+    <h3>Total Bayar: Rp <span id="grand">0</span></h3>
+
+    <button onclick="window.print()">Print Struk</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+    font-family: Arial;
+    background: #eee;
+}
+
+.kasir {
+    background: white;
+    width: 400px;
+    padding: 20px;
+    margin: auto;
+}
+
+input, button {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #000;
+    text-align: center;
+    padding: 5px;
+}
+let grandTotal = 0;
+
+function tambah() {
+    let barang = document.getElementById("barang").value;
+    let harga = document.getElementById("harga").value;
+    let jumlah = document.getElementById("jumlah").value;
+
+    let total = harga * jumlah;
+    grandTotal += total;
+
+    document.getElementById("list").innerHTML += `
+        <tr>
+            <td>${barang}</td>
+            <td>${harga}</td>
+            <td>${jumlah}</td>
+            <td>${total}</td>
+        </tr>
+    `;
+
+    document.getElementById("grand").innerText = grandTotal;
+
+    document.getElementById("barang").value = "";
+    document.getElementById("harga").value = "";
+    document.getElementById("jumlah").value = "";
+}
